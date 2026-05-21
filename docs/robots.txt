@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /install
 
-Sitemap: http://127.0.0.1:59180/sitemap.xml
+Sitemap: http://127.0.0.1:64804/sitemap.xml
