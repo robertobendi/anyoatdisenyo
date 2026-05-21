@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About the studio · Anyo at Disenyo</title>
             <meta name="description" content="Anyo at Disenyo is an owner-operated architectural studio in Batangas City — form and design, drawn by the architect you actually work with.">
-        <meta property="og:title" content="Anyoatdisenyo — Architectural Services, Batangas City">
+        <meta property="og:title" content="About the studio · Anyo at Disenyo">
+    <meta property="og:description" content="Anyo at Disenyo is an owner-operated architectural studio in Batangas City — form and design, drawn by the architect you actually work with.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="/uploads/og-image.jpg">
-    <!-- Brand bitmap (FB profile lockup) kept for social/OG only; the in-page mark is the traced inline SVG monogram below. -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 116'%3E%3Cg fill='none' stroke='%236E6F3B' stroke-width='22'%3E%3Crect x='12' y='17' width='104' height='82' rx='41'/%3E%3Crect x='84' y='17' width='104' height='82' rx='41'/%3E%3C/g%3E%3C/svg%3E">
+    <meta property="og:url" content="https://robertobendi.github.io/anyoatdisenyo/">
+    <meta property="og:image" content="https://robertobendi.github.io/anyoatdisenyo/uploads/og-image.jpg">
+    <!-- Brand bitmap (FB profile lockup) kept for social/OG meta only; the in-page mark is the traced inline SVG figure-eight monogram (see _macros.twig → monogram). -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20116'%20fill='%236E6F3B'%3E%3Cpath%20fill-rule='evenodd'%20d='M38,8H82A34,34,0,0,1,116,42V74A34,34,0,0,1,82,108H38A34,34,0,0,1,4,74V42A34,34,0,0,1,38,8ZM38,30H82A12,12,0,0,1,94,42V74A12,12,0,0,1,82,86H38A12,12,0,0,1,26,74V42A12,12,0,0,1,38,30Z'/%3E%3Cpath%20fill-rule='evenodd'%20d='M118,8H162A34,34,0,0,1,196,42V74A34,34,0,0,1,162,108H118A34,34,0,0,1,84,74V42A34,34,0,0,1,118,8ZM118,30H162A12,12,0,0,1,174,42V74A12,12,0,0,1,162,86H118A12,12,0,0,1,106,74V42A12,12,0,0,1,118,30Z'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -133,7 +135,8 @@
             display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
         }
         .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
-        .brand__mark { height: 44px; width: auto; display: block; flex: none; }
+        .monogram { display: block; }
+        .brand__mark { height: 46px; width: auto; display: block; flex: none; color: var(--olive); }
         .brand__text { display: flex; flex-direction: column; line-height: 1; }
         .brand__name { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; letter-spacing: 0.01em; color: var(--graphite); }
         .brand__name b { color: var(--olive); font-weight: 600; }
@@ -170,25 +173,29 @@
         .btn--cream:hover { color: var(--olive-deep); transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--sienna); }
 
         /* ---------- monogram ribbon divider ---------- */
-        .ribbon { display: flex; align-items: center; gap: 1.25rem; max-width: var(--container); margin: 0 auto; padding: clamp(2rem,4vw,3rem) var(--gutter); }
+        .ribbon { display: flex; align-items: center; gap: 1.25rem; max-width: var(--container); margin: 0 auto; padding: clamp(2rem,4vw,3rem) var(--gutter); color: var(--olive); }
         .ribbon::before, .ribbon::after { content: ""; flex: 1; height: 2px; background: var(--olive); }
-        .ribbon svg { height: 34px; width: auto; flex: none; }
+        .ribbon svg { height: 46px; width: auto; flex: none; color: var(--olive); }
 
         /* ---------- hero ---------- */
         .hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 6vw, 5.5rem); border-bottom: 1px solid var(--olive); }
+        /* asymmetric grid: headline aligned to the container's left edge, axono
+           illustration bleeds full-width to the viewport's right edge (Fingerprint #1) */
         .hero__grid {
-            display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.45fr);
-            gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
-            max-width: 1320px; margin: 0 auto; padding-left: var(--gutter); position: relative; z-index: 2;
+            display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.55fr);
+            gap: clamp(1.25rem, 3vw, 2.75rem); align-items: start;
+            max-width: none; margin: 0;
+            padding-left: max(var(--gutter), calc((100% - var(--container)) / 2));
+            padding-right: 0; position: relative; z-index: 2;
         }
-        .hero__col { min-width: 0; position: relative; z-index: 2; }
+        .hero__col { min-width: 0; position: relative; z-index: 2; align-self: center; }
         .hero__title { font-size: clamp(3.25rem, 8vw, 6.5rem); line-height: 0.92; font-weight: 700; margin: 0 0 1.25rem; }
         .hero__title .step { display: block; }
         .hero__title .step--2 { margin-left: clamp(0px, 3vw, 2.5rem); }
         .hero__title .accent { color: var(--sienna); }
         .hero__sub { font-size: 1.1875rem; line-height: 1.5; max-width: 46ch; color: var(--ink); margin: 0 0 1.75rem; }
         .hero__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-        .hero__art { min-width: 0; position: relative; z-index: 1; }
+        .hero__art { min-width: 0; position: relative; z-index: 1; align-self: start; }
         .hero__art svg { width: 100%; height: auto; display: block; }
 
         /* ---------- generic asymmetric content section ---------- */
@@ -236,7 +243,7 @@
 
         /* ---------- credibility band ---------- */
         .band-slate { background: var(--slate); color: var(--cream); }
-        .band-slate .eyebrow { color: var(--ochre); }
+        .band-slate .eyebrow { color: var(--cream); }
         .band-slate h2 { color: var(--cream); }
         .band-slate p { color: var(--cream); }
         .cred { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
@@ -253,7 +260,7 @@
         .band-cream { background: var(--cream-deep); }
         .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 3vw, 2.25rem); counter-reset: step; }
         .process__step { min-width: 0; border-top: 3px solid var(--olive); padding-top: 1rem; }
-        .process__num { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--sienna); display: block; margin-bottom: 0.5rem; }
+        .process__num { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--olive-ink); display: block; margin-bottom: 0.5rem; }
         .process__step h3 { font-size: 1.15rem; }
         .process__step p { font-size: 0.95rem; margin: 0; }
 
@@ -267,7 +274,7 @@
         .srow--flip .srow__body { order: 1; }
         .srow ul { margin: 1rem 0 0; padding: 0; list-style: none; }
         .srow li { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.04em; padding: 0.4rem 0 0.4rem 1.5rem; border-bottom: 1px solid var(--olive); position: relative; }
-        .srow li::before { content: "→"; position: absolute; left: 0; color: var(--sienna); }
+        .srow li::before { content: "→"; position: absolute; left: 0; color: var(--olive-ink); }
 
         /* ---------- contact ---------- */
         .contact-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
@@ -298,11 +305,11 @@
         /* ---------- values list (about) ---------- */
         .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 2rem; }
         .values li { padding: 0.85rem 0; border-bottom: 1px solid var(--olive); display: flex; gap: 0.75rem; align-items: baseline; }
-        .values .spec { flex: none; color: var(--sienna); }
+        .values .spec { flex: none; color: var(--olive-ink); }
 
         /* ---------- monogram explainer (about) ---------- */
         .explainer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-        .explainer__mark { min-width: 0; }
+        .explainer__mark { min-width: 0; color: var(--olive); }
         .explainer__mark svg { width: 100%; max-width: 300px; height: auto; }
         .explainer__body { min-width: 0; }
 
@@ -310,10 +317,10 @@
         .site-footer { background: var(--olive-deep); color: var(--cream); position: relative; overflow: hidden; margin-top: 0; }
         .site-footer a { color: var(--cream); }
         .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); padding-block: clamp(3rem, 6vw, 4.5rem); position: relative; z-index: 2; }
-        .footer-brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
-        .footer-brand svg { height: 40px; width: auto; }
-        .footer-brand__logo { width: 112px; height: auto; background: var(--cream); border: 1px solid var(--ochre); box-shadow: 4px 4px 0 rgba(0,0,0,0.18); padding: 6px; }
-        .footer-brand__name { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--cream); }
+        .footer-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+        .footer-brand__mark { height: 48px; width: auto; flex: none; color: var(--cream); }
+        .footer-brand__name { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--cream); letter-spacing: 0.01em; }
+        .footer-brand__name b { color: var(--ochre); font-weight: 600; }
         .footer-col h4 { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); margin: 0 0 0.9rem; }
         .footer-col p, .footer-col address { font-size: 0.95rem; line-height: 1.8; font-style: normal; color: var(--cream); }
         .footer-bottom { border-top: 1px solid rgba(236,228,210,0.25); padding-block: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; position: relative; z-index: 2; }
@@ -369,12 +376,11 @@
     <header class="site-header">
         <div class="site-header__inner">
             <a class="brand" href="/" aria-label="Anyo at Disenyo — home">
-                <svg class="brand__mark" viewBox="0 0 200 116" role="img" aria-label="Anyo at Disenyo monogram">
-                    <g fill="none" stroke="#6E6F3B" stroke-width="22">
-                        <rect x="12" y="17" width="104" height="82" rx="41"/>
-                        <rect x="84" y="17" width="104" height="82" rx="41"/>
-                    </g>
-                </svg>
+                <svg class="monogram brand__mark" viewBox="0 0 200 116" role="img" aria-label="Anyo at Disenyo monogram" fill="currentColor">
+    <path fill-rule="evenodd" d="M38,8 H82 A34,34 0 0 1 116,42 V74 A34,34 0 0 1 82,108 H38 A34,34 0 0 1 4,74 V42 A34,34 0 0 1 38,8 Z M38,30 H82 A12,12 0 0 1 94,42 V74 A12,12 0 0 1 82,86 H38 A12,12 0 0 1 26,74 V42 A12,12 0 0 1 38,30 Z"/>
+    <path fill-rule="evenodd" d="M118,8 H162 A34,34 0 0 1 196,42 V74 A34,34 0 0 1 162,108 H118 A34,34 0 0 1 84,74 V42 A34,34 0 0 1 118,8 Z M118,30 H162 A12,12 0 0 1 174,42 V74 A12,12 0 0 1 162,86 H118 A12,12 0 0 1 106,74 V42 A12,12 0 0 1 118,30 Z"/>
+</svg>
+
                 <span class="brand__text">
                     <span class="brand__name">ANYO <b>at</b> DISENYO</span>
                     <span class="brand__sub">Architectural Services</span>
@@ -458,10 +464,11 @@
     <span class="shape shape--disc shape--disc-sm" aria-hidden="true" style="top:8%;right:2%;background:var(--sienna);"></span>
     <div class="wrap explainer">
         <div class="explainer__mark">
-            <svg viewBox="0 0 200 116" role="img" aria-label="The Anyo at Disenyo figure-eight monogram" fill="none" stroke="#6E6F3B" stroke-width="20">
-                <rect x="12" y="17" width="104" height="82" rx="41"/>
-                <rect x="84" y="17" width="104" height="82" rx="41"/>
-            </svg>
+            <svg class="monogram" viewBox="0 0 200 116" role="img" aria-label="The Anyo at Disenyo interlocking figure-eight monogram" fill="currentColor">
+    <path fill-rule="evenodd" d="M38,8 H82 A34,34 0 0 1 116,42 V74 A34,34 0 0 1 82,108 H38 A34,34 0 0 1 4,74 V42 A34,34 0 0 1 38,8 Z M38,30 H82 A12,12 0 0 1 94,42 V74 A12,12 0 0 1 82,86 H38 A12,12 0 0 1 26,74 V42 A12,12 0 0 1 38,30 Z"/>
+    <path fill-rule="evenodd" d="M118,8 H162 A34,34 0 0 1 196,42 V74 A34,34 0 0 1 162,108 H118 A34,34 0 0 1 84,74 V42 A34,34 0 0 1 118,8 Z M118,30 H162 A12,12 0 0 1 174,42 V74 A12,12 0 0 1 162,86 H118 A12,12 0 0 1 106,74 V42 A12,12 0 0 1 118,30 Z"/>
+</svg>
+
         </div>
         <div class="explainer__body measure">
             <span class="eyebrow">The mark</span>
@@ -488,7 +495,12 @@
         <div class="wrap footer-grid">
             <div class="footer-col">
                 <div class="footer-brand">
-                                        <img class="footer-brand__logo" src="/uploads/og-image.jpg" alt="Anyo at Disenyo — Architectural Services" width="200" height="200">
+                                        <svg class="monogram footer-brand__mark" viewBox="0 0 200 116" role="img" aria-label="Anyo at Disenyo monogram" fill="currentColor">
+    <path fill-rule="evenodd" d="M38,8 H82 A34,34 0 0 1 116,42 V74 A34,34 0 0 1 82,108 H38 A34,34 0 0 1 4,74 V42 A34,34 0 0 1 38,8 Z M38,30 H82 A12,12 0 0 1 94,42 V74 A12,12 0 0 1 82,86 H38 A12,12 0 0 1 26,74 V42 A12,12 0 0 1 38,30 Z"/>
+    <path fill-rule="evenodd" d="M118,8 H162 A34,34 0 0 1 196,42 V74 A34,34 0 0 1 162,108 H118 A34,34 0 0 1 84,74 V42 A34,34 0 0 1 118,8 Z M118,30 H162 A12,12 0 0 1 174,42 V74 A12,12 0 0 1 162,86 H118 A12,12 0 0 1 106,74 V42 A12,12 0 0 1 118,30 Z"/>
+</svg>
+
+                    <span class="footer-brand__name">ANYO <b>at</b> DISENYO</span>
                 </div>
                 <p>Form and design for Batangas — houses and small commercial spaces, drawn by hand before they’re built.</p>
             </div>
@@ -517,6 +529,7 @@
             <span class="spec">Batangas City · Philippines</span>
         </div>
         <span class="footer-tri" aria-hidden="true"></span>
+                <img src="/uploads/og-image.jpg" alt="" aria-hidden="true" width="1" height="1" loading="lazy" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
     </footer>
 
     <script>

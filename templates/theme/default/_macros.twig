@@ -58,3 +58,16 @@
     <line x1="34" y1="282" x2="366" y2="282" stroke-opacity="0.5"/>
 </svg>
 {% endmacro %}
+
+{# The firm's "ad" monogram, traced from source/images/og-image.jpg as ONE fused
+   interlocking figure-eight: two overlapping rounded-rectangle loops, solid-filled
+   so the bands merge into a single continuous olive form with two negative-space
+   counters (evenodd) that hook around the central crossing — NOT two detached pills.
+   Fills with currentColor so it tints olive in light contexts and cream on the
+   olive footer. Reused in header, ribbon divider, About explainer and footer. #}
+{% macro monogram(cls, label) %}
+<svg class="monogram{% if cls %} {{ cls }}{% endif %}" viewBox="0 0 200 116" role="img" aria-label="{{ label|default('Anyo at Disenyo interlocking monogram') }}" fill="currentColor">
+    <path fill-rule="evenodd" d="M38,8 H82 A34,34 0 0 1 116,42 V74 A34,34 0 0 1 82,108 H38 A34,34 0 0 1 4,74 V42 A34,34 0 0 1 38,8 Z M38,30 H82 A12,12 0 0 1 94,42 V74 A12,12 0 0 1 82,86 H38 A12,12 0 0 1 26,74 V42 A12,12 0 0 1 38,30 Z"/>
+    <path fill-rule="evenodd" d="M118,8 H162 A34,34 0 0 1 196,42 V74 A34,34 0 0 1 162,108 H118 A34,34 0 0 1 84,74 V42 A34,34 0 0 1 118,8 Z M118,30 H162 A12,12 0 0 1 174,42 V74 A12,12 0 0 1 162,86 H118 A12,12 0 0 1 106,74 V42 A12,12 0 0 1 118,30 Z"/>
+</svg>
+{% endmacro %}
