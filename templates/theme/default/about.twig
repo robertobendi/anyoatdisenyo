@@ -1,0 +1,89 @@
+{% extends '@theme/layout.twig' %}
+
+{% block title %}About the studio · Anyo at Disenyo{% endblock %}
+{% set meta_description = "Anyo at Disenyo is an owner-operated architectural studio in Batangas City — form and design, drawn by the architect you actually work with." %}
+
+{% block content %}
+{% import '@theme/_macros.twig' as art %}
+
+{# ===================== PAGE HEADER (studio illustration fills the right) ===================== #}
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap pagehead__grid">
+        <div>
+            <span class="eyebrow">About — The Studio</span>
+            <h1 class="pagehead__title">A small studio, drawing for Batangas.</h1>
+            <p class="pagehead__lead">Owner-operated, locally rooted, and serious about the craft of a well-made plan.</p>
+        </div>
+        <div class="pagehead__art" style="max-width:none;">
+            <figure style="margin:0;aspect-ratio:3/2;background:var(--slate);border:1px solid var(--olive);box-shadow:6px 6px 0 var(--ochre);display:grid;place-items:center;padding:clamp(1rem,3%,1.75rem);">
+                {{ art.desk() }}
+            </figure>
+        </div>
+    </div>
+</section>
+
+{# ===================== STUDIO STORY ===================== #}
+<section class="section">
+    <span class="shape shape--arc" aria-hidden="true" style="top:-6%;right:4%;"></span>
+    <div class="wrap split">
+        <div class="split__head">
+            <span class="eyebrow">Who we are</span>
+            <h2>Form first, then design.</h2>
+        </div>
+        <div class="split__body measure">
+            <p class="dropcap">Anyo at Disenyo began the way most good practices do — with one architect who cared more about how a house works than about how many it could turn out. The studio is still run that way: small, hands-on, and answerable to the people who hire it.</p>
+            <p>We work mostly with Batangas property owners — families building their first home, owners renovating to fit a changing life, and small businesses that need a building to work as hard as they do. Every project gets the same thing: a plan drawn around its own site, its own light, and its own budget, rather than pulled off a shelf.</p>
+            <p>We’re plain-spoken about cost and candid about what a site can and can’t do. The goal is never the prettiest rendering — it’s a building that gets made, on budget, that you’re glad to live or work in for decades.</p>
+        </div>
+    </div>
+</section>
+
+{# ===================== VALUES / CREDENTIALS ===================== #}
+<section class="section band-cream">
+    <div class="wrap">
+        <span class="eyebrow">What we hold to</span>
+        <h2 style="margin-bottom:2rem;">How the studio works.</h2>
+        <ul class="values">
+            <li><span class="spec">01</span><span><strong>Owner-operated.</strong> You work directly with the architect drawing your plans.</span></li>
+            <li><span class="spec">02</span><span><strong>Site before style.</strong> The lot, the sun, and the rain decide the plan first.</span></li>
+            <li><span class="spec">03</span><span><strong>Budget honesty.</strong> We design to what you can build, not past it.</span></li>
+            <li><span class="spec">04</span><span><strong>Documentation that holds up.</strong> Drawings a builder can price and follow.</span></li>
+            <li><span class="spec">05</span><span><strong>Batangas-rooted.</strong> Local to the climate, the lots, and the permit offices.</span></li>
+            <li><span class="spec">06</span><span><strong>Licensed practice.</strong> A real architect on your project. <!-- [verify PRC license / credentials with client] --></span></li>
+        </ul>
+    </div>
+</section>
+
+{# ===================== MONOGRAM EXPLAINER ===================== #}
+<section class="section">
+    <span class="shape shape--disc shape--disc-sm" aria-hidden="true" style="top:8%;right:2%;background:var(--sienna);"></span>
+    <div class="wrap explainer">
+        <div class="explainer__mark">
+            <svg viewBox="0 0 200 116" role="img" aria-label="The Anyo at Disenyo figure-eight monogram" fill="none" stroke="#6E6F3B" stroke-width="20">
+                <rect x="12" y="17" width="104" height="82" rx="41"/>
+                <rect x="84" y="17" width="104" height="82" rx="41"/>
+            </svg>
+        </div>
+        <div class="explainer__body measure">
+            <span class="eyebrow">The mark</span>
+            <h2>Two loops, one idea.</h2>
+            <p>The monogram is an interlocking <em>“a”</em> and <em>“d”</em> — <em>Anyo</em> and <em>Disenyo</em> — fused into a single continuous figure-eight. It’s the same single-weight geometry you see in our drawings: one confident line, no decoration it doesn’t need.</p>
+            <p><em>Anyo at Disenyo</em> is Filipino for <strong>form and design</strong>. Form is what a building is; design is how it’s made to serve the people inside it. The two loops never quite separate — and neither should the ideas.</p>
+        </div>
+    </div>
+</section>
+
+{# ===================== CTA BAND ===================== #}
+<section class="section--lg band-cta">
+    <span class="shape shape--disc" aria-hidden="true" style="top:auto;bottom:-30%;left:-4%;right:auto;background:var(--sienna);opacity:0.9;"></span>
+    <div class="wrap band-cta__inner">
+        <span class="eyebrow" style="color:var(--ochre);">Start here</span>
+        <h2>Work with the architect, not a queue.</h2>
+        <p>If that’s the kind of studio you want drawing your project, let’s talk.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--cream" href="/contact">Book a consultation</a></p>
+    </div>
+</section>
+
+{% endblock %}

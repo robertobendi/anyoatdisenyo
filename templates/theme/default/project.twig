@@ -1,0 +1,39 @@
+{% extends '@theme/layout.twig' %}
+{% set meta_description = entry.field('summary') %}
+
+{% block title %}{{ entry.field('title') }} · Work · Anyo at Disenyo{% endblock %}
+
+{% block content %}
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap">
+        <span class="eyebrow">PROJ. {{ entry.field('code', '—') }} · {{ entry.field('year', '—') }} · {{ entry.field('project_type', 'PROJECT')|upper }}</span>
+        <h1 class="pagehead__title">{{ entry.field('title') }}</h1>
+        <p class="pagehead__lead">{{ entry.field('location', 'Batangas') }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        {% if entry.field('cover_image') %}
+            <figure class="duotone" style="border:1px solid var(--olive);box-shadow:6px 6px 0 var(--ochre);margin:0 0 2.5rem;aspect-ratio:16/9;">
+                <img src="{{ entry.field('cover_image') }}" alt="{{ entry.field('title') }}">
+            </figure>
+        {% endif %}
+        {% if entry.field('summary') %}<p class="lede measure">{{ entry.field('summary') }}</p>{% endif %}
+        <div class="measure">{{ entry.field('body')|markdown }}</div>
+        <p style="margin-top:2.5rem;"><a href="/work">← All work</a></p>
+    </div>
+</section>
+
+<section class="section--lg band-cta">
+    <span class="shape shape--disc" aria-hidden="true" style="top:auto;bottom:-30%;left:-4%;right:auto;background:var(--sienna);opacity:0.9;"></span>
+    <div class="wrap band-cta__inner">
+        <span class="eyebrow" style="color:var(--ochre);">Start here</span>
+        <h2>Have a site in mind?</h2>
+        <p>Let’s talk about what you want to build.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--cream" href="/contact">Book a consultation</a></p>
+    </div>
+</section>
+{% endblock %}

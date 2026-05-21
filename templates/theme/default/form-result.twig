@@ -1,17 +1,24 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}{{ ok ? 'Thanks' : 'Try again' }} · {{ site.name }}{% endblock %}
+{% block title %}{{ ok ? 'Thanks' : 'Try again' }} · Anyo at Disenyo{% endblock %}
 
 {% block content %}
-<div class="wrap" style="text-align:center;padding:4rem 0;">
-    {% if ok %}
-        <h1>Thanks for getting in touch.</h1>
-        <p class="lede">We received your message.</p>
-    {% else %}
-        <h1>Something went wrong.</h1>
-        <ul style="display:inline-block;text-align:left;">
-            {% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
-        <p style="margin-top:2rem;"><a href="javascript:history.back()">← Go back</a></p>
-    {% endif %}
-</div>
+<section class="section--lg">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap measure">
+        {% if ok %}
+            <span class="eyebrow">Received</span>
+            <h1 class="pagehead__title" style="margin-bottom:1rem;">Thanks — we’ll be in touch.</h1>
+            <p class="lede">Your consultation request reached the studio. We’ll reply to set up a time to talk.</p>
+        {% else %}
+            <span class="eyebrow">Something’s off</span>
+            <h1 class="pagehead__title" style="margin-bottom:1rem;">That didn’t go through.</h1>
+            <ul>
+                {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+        <p style="margin-top:1.75rem;"><a class="btn btn--primary" href="/">Back home</a></p>
+    </div>
+</section>
 {% endblock %}

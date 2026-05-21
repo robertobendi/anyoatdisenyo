@@ -1,0 +1,85 @@
+{% extends '@theme/layout.twig' %}
+
+{% block title %}Book a consultation · Anyo at Disenyo{% endblock %}
+{% set meta_description = "Book an architectural consultation with Anyo at Disenyo in Batangas City. Tell us about your site, your budget, and what you want to build." %}
+
+{% block content %}
+
+{# ===================== PAGE HEADER ===================== #}
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap pagehead__grid">
+        <div>
+            <span class="eyebrow">Contact — Book a Consultation</span>
+            <h1 class="pagehead__title">Tell us about your site.</h1>
+            <p class="pagehead__lead">A consultation is the start of every project. Send a few details and we’ll set up a time to talk through scope, budget, and the path to permit.</p>
+        </div>
+        <div class="pagehead__art">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Map pin marking Batangas" fill="none" stroke="#6E6F3B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M100 30 a44 44 0 0 1 44 44 c0 34 -44 92 -44 92 c0 0 -44 -58 -44 -92 a44 44 0 0 1 44 -44 Z" fill="#6E6F3B" fill-opacity="0.05"/>
+                <circle cx="100" cy="74" r="18"/>
+                <ellipse cx="100" cy="182" rx="46" ry="11" stroke-opacity="0.4"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+{# ===================== SPLIT PANEL ===================== #}
+<section class="section">
+    <div class="wrap contact-grid">
+
+        <div class="info-card">
+            <span class="eyebrow">The studio</span>
+            <h2 style="margin-bottom:1.25rem;">Anyo at Disenyo</h2>
+            <address>
+                <strong>Batangas City</strong><br>
+                Batangas, Philippines<br>
+                <!-- [verify] exact street address — not recoverable from source -->
+                <br>
+                <a href="https://www.facebook.com/anyoatdisenyo" target="_blank" rel="noopener">facebook.com/anyoatdisenyo ↗</a><br>
+                <!-- [verify] phone & email with client — not recoverable from the Facebook scrape -->
+                <span class="spec" style="display:inline-block;margin-top:0.75rem;">Phone &amp; email — by request [verify]</span>
+            </address>
+            <p style="margin-top:1.5rem;color:var(--slate);">Prefer to message us where you already are? The studio is most active on its Facebook page — but a consultation request below reaches us directly.</p>
+        </div>
+
+        <div class="form-card">
+            <span class="eyebrow">Consultation request</span>
+            <h2 style="margin-bottom:1.5rem;font-size:clamp(1.6rem,3vw,2.1rem);">Start the conversation.</h2>
+            <!-- Replace REPLACE_ME with the firm's Formspree form ID: https://formspree.io/f/xxxxxxxx — email/phone not recoverable from source, [verify with client] -->
+            <form action="https://formspree.io/f/REPLACE_ME" method="POST">
+                <div class="field">
+                    <label for="f-name">Name</label>
+                    <input id="f-name" name="name" type="text" required autocomplete="name">
+                </div>
+                <div class="field">
+                    <label for="f-email">Email</label>
+                    <input id="f-email" name="email" type="email" required autocomplete="email">
+                </div>
+                <div class="field">
+                    <label for="f-phone">Phone</label>
+                    <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <div class="field">
+                    <label for="f-type">Project type</label>
+                    <select id="f-type" name="project_type">
+                        <option>New house</option>
+                        <option>Renovation</option>
+                        <option>Commercial</option>
+                        <option>Not sure yet</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="f-message">About your project &amp; site</label>
+                    <textarea id="f-message" name="message" rows="5" required placeholder="Where is the lot? What do you want to build? Any budget in mind?"></textarea>
+                </div>
+                <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+                <button type="submit" class="btn btn--primary" style="border:1.5px solid var(--olive-deep);cursor:pointer;">Send request</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

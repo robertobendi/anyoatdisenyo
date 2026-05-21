@@ -1,0 +1,133 @@
+{% extends '@theme/layout.twig' %}
+
+{% block title %}Work — Selected Projects · Anyo at Disenyo{% endblock %}
+{% set meta_description = "Selected architectural projects by Anyo at Disenyo — houses, renovations, and small commercial buildings across Batangas." %}
+
+{% block content %}
+{% import '@theme/_macros.twig' as art %}
+
+{# ===================== PAGE HEADER ===================== #}
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap pagehead__grid">
+        <div>
+            <span class="eyebrow">Work — Selected Projects</span>
+            <h1 class="pagehead__title">The work is the pitch.</h1>
+            <p class="pagehead__lead">A practice judged by what gets built. Houses, renovations, and small commercial spaces drawn for the way Batangas lives and works.</p>
+        </div>
+        <div class="pagehead__art">
+            <svg viewBox="0 0 320 240" role="img" aria-label="Axonometric floor-plan fragment" fill="none" stroke="#6E6F3B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="20" y="28" width="280" height="188" fill="#6E6F3B" fill-opacity="0.04"/>
+                <line x1="160" y1="28" x2="160" y2="216"/>
+                <line x1="160" y1="122" x2="300" y2="122"/>
+                <line x1="20" y1="152" x2="160" y2="152"/>
+                <path d="M160 84 a32 32 0 0 1 -32 32" stroke-opacity="0.7"/>
+                <path d="M72 152 a26 26 0 0 1 26 -26" stroke-opacity="0.7"/>
+                <line x1="20" y1="14" x2="300" y2="14" stroke-opacity="0.45" stroke-width="1.6"/>
+                <line x1="20" y1="9" x2="20" y2="19" stroke-opacity="0.45" stroke-width="1.6"/>
+                <line x1="300" y1="9" x2="300" y2="19" stroke-opacity="0.45" stroke-width="1.6"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+{# ===================== PROJECT GRID ===================== #}
+<section class="section">
+    <div class="wrap">
+        {% if entries is defined and entries|length > 0 %}
+            {# Real projects from the admin, once the firm fills them in #}
+            <div class="card-grid">
+                {% for p in entries %}
+                    <a class="card" href="/work/{{ p.slug }}">
+                        {% if p.field('cover_image') %}
+                            <div class="card__media duotone"><img src="{{ p.field('cover_image') }}" alt="{{ p.field('title') }}" loading="lazy"></div>
+                        {% else %}
+                            <div class="card__media card__media--art">{{ art.building(['a','b','c'][loop.index0 % 3]) }}</div>
+                        {% endif %}
+                        <div class="card__body">
+                            <span class="card__spec spec">PROJ. {{ p.field('code', '0' ~ loop.revindex) }} · {{ p.field('year', '—') }} · {{ p.field('project_type', 'PROJECT')|upper }}</span>
+                            <h3 class="card__title">{{ p.field('title') }}</h3>
+                            <p class="card__loc">{{ p.field('location', 'Batangas') }}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            {# Placeholder portfolio — [verify projects + supply real photography with client]. Edit via /admin → Projects. #}
+            <span class="eyebrow">Recent &amp; representative</span>
+            <h2 style="margin-bottom:2.5rem;max-width:24ch;">Six projects that show how we work.</h2>
+            <div class="card-grid">
+                <a class="card" href="/contact">
+                    <div class="card__media card__media--art">{{ art.building('a') }}</div>
+                    <div class="card__body">
+                        <span class="card__spec spec">PROJ. 014 · 2024 · RESIDENTIAL</span>
+                        <h3 class="card__title">Hillside House</h3>
+                        <p class="card__loc">Batangas City, Batangas</p>
+                    </div>
+                </a>
+                <a class="card" href="/contact">
+                    <div class="card__media card__media--art">{{ art.building('c') }}</div>
+                    <div class="card__body">
+                        <span class="card__spec spec">PROJ. 011 · 2023 · COMMERCIAL</span>
+                        <h3 class="card__title">Calle Real Retail</h3>
+                        <p class="card__loc">Batangas City, Batangas</p>
+                    </div>
+                </a>
+                <a class="card" href="/contact">
+                    <div class="card__media card__media--art">{{ art.building('b') }}</div>
+                    <div class="card__body">
+                        <span class="card__spec spec">PROJ. 009 · 2023 · RENOVATION</span>
+                        <h3 class="card__title">Lipa Family Home</h3>
+                        <p class="card__loc">Lipa, Batangas</p>
+                    </div>
+                </a>
+                <a class="card" href="/contact">
+                    <div class="card__media card__media--art">{{ art.building('a') }}</div>
+                    <div class="card__body">
+                        <span class="card__spec spec">PROJ. 007 · 2022 · RESIDENTIAL</span>
+                        <h3 class="card__title">Courtyard House</h3>
+                        <p class="card__loc">Batangas City, Batangas</p>
+                    </div>
+                </a>
+                <a class="card" href="/contact">
+                    <div class="card__media card__media--art">{{ art.building('c') }}</div>
+                    <div class="card__body">
+                        <span class="card__spec spec">PROJ. 005 · 2022 · COMMERCIAL</span>
+                        <h3 class="card__title">Roadside Café</h3>
+                        <p class="card__loc">Bauan, Batangas</p>
+                    </div>
+                </a>
+                <a class="card" href="/contact">
+                    <div class="card__media card__media--art">{{ art.building('b') }}</div>
+                    <div class="card__body">
+                        <span class="card__spec spec">PROJ. 002 · 2021 · RESIDENTIAL</span>
+                        <h3 class="card__title">Two-Storey Family Home</h3>
+                        <p class="card__loc">Batangas City, Batangas</p>
+                    </div>
+                </a>
+            </div>
+            <p style="margin-top:2.5rem;color:var(--slate);font-style:italic;">Project records and photography are being prepared — the codes and locations above stand in for the firm’s real portfolio. <a href="/contact">Ask to see current and past work →</a></p>
+        {% endif %}
+    </div>
+</section>
+
+{# ===================== RIBBON DIVIDER ===================== #}
+<div class="ribbon" aria-hidden="true">
+    <svg viewBox="0 0 200 70" fill="none" stroke="#6E6F3B" stroke-width="5" stroke-linecap="round">
+        <path d="M60,35 C60,12 100,12 100,35 C100,58 140,58 140,35 C140,12 100,12 100,35 C100,58 60,58 60,35 Z"/>
+    </svg>
+</div>
+
+{# ===================== CTA BAND ===================== #}
+<section class="section--lg band-cta">
+    <span class="shape shape--disc" aria-hidden="true" style="top:auto;bottom:-30%;left:-4%;right:auto;background:var(--sienna);opacity:0.9;"></span>
+    <div class="wrap band-cta__inner">
+        <span class="eyebrow" style="color:var(--ochre);">Start here</span>
+        <h2>Have a site in mind?</h2>
+        <p>Bring us the lot, the brief, and the budget. We’ll show you how we’d approach it and what a consultation covers.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--cream" href="/contact">Book a consultation</a></p>
+    </div>
+</section>
+
+{% endblock %}

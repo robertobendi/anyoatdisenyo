@@ -1,0 +1,185 @@
+{% extends '@theme/layout.twig' %}
+
+{% block title %}Services — From sketch to permit · Anyo at Disenyo{% endblock %}
+{% set meta_description = "Architectural services from Anyo at Disenyo: schematic design, construction drawings, permit documentation, and design supervision — and how the process runs." %}
+
+{% block content %}
+
+{# ===================== PAGE HEADER ===================== #}
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap pagehead__grid">
+        <div>
+            <span class="eyebrow">Services — Scope &amp; Process</span>
+            <h1 class="pagehead__title">From first sketch to permit-ready.</h1>
+            <p class="pagehead__lead">Four core services, run by the architect you’ll actually talk to. Take all of them or just the stage you need.</p>
+        </div>
+        <div class="pagehead__art">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Axonometric construction frame" fill="none" stroke="#6E6F3B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                <polygon points="100,30 166,68 166,138 100,176 34,138 34,68" fill="#6E6F3B" fill-opacity="0.04"/>
+                <line x1="100" y1="30" x2="100" y2="102"/>
+                <line x1="100" y1="102" x2="166" y2="138"/>
+                <line x1="100" y1="102" x2="34" y2="138"/>
+                <path d="M34 68 L100 102 L166 68"/>
+                <path d="M34 68 L100 42 L166 68"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+{# ===================== SERVICE ROWS (alternating) ===================== #}
+<section class="section">
+    <div class="wrap">
+
+        {# Row 1 — art left / text right #}
+        <div class="srow">
+            <span class="shape shape--disc shape--disc-sm" aria-hidden="true" style="top:-18%;left:8%;right:auto;background:var(--ochre);"></span>
+            <div class="srow__art">
+                <svg viewBox="0 0 200 200" fill="none" stroke="#6E6F3B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <rect x="34" y="28" width="100" height="132" rx="3" fill="#6E6F3B" fill-opacity="0.05"/>
+                    <line x1="50" y1="54" x2="118" y2="54"/>
+                    <line x1="50" y1="72" x2="100" y2="72"/>
+                    <line x1="50" y1="90" x2="110" y2="90"/>
+                    <path d="M96 160 L168 160 L168 96 Z" fill="#6E6F3B" fill-opacity="0.07"/>
+                    <line x1="124" y1="160" x2="168" y2="118"/>
+                    <line x1="150" y1="40" x2="120" y2="78"/>
+                    <path d="M120 78 l -10 4 l 4 -10 Z" fill="#6E6F3B" fill-opacity="0.2"/>
+                </svg>
+            </div>
+            <div class="srow__body">
+                <span class="eyebrow">Service 01</span>
+                <h2>Schematic Design</h2>
+                <p>We start with your site, your brief, and your budget — then draw a first scheme you can actually picture living in. This is where form and design get decided: orientation, flow, light, and the shape of the thing.</p>
+                <ul>
+                    <li>Site &amp; brief review</li>
+                    <li>Concept floor plans</li>
+                    <li>Massing &amp; elevations</li>
+                    <li>Budget-aware options</li>
+                </ul>
+            </div>
+        </div>
+
+        {# Row 2 — flipped: text left / art right #}
+        <div class="srow srow--flip">
+            <div class="srow__art">
+                <svg viewBox="0 0 200 200" fill="none" stroke="#6E6F3B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <polygon points="100,28 168,68 168,140 100,180 32,140 32,68" fill="#6E6F3B" fill-opacity="0.04"/>
+                    <line x1="100" y1="28" x2="100" y2="104"/>
+                    <line x1="100" y1="104" x2="168" y2="140"/>
+                    <line x1="100" y1="104" x2="32" y2="140"/>
+                    <path d="M32 68 L100 104 L168 68"/>
+                    <path d="M32 68 L100 40 L168 68"/>
+                </svg>
+            </div>
+            <div class="srow__body">
+                <span class="eyebrow">Service 02</span>
+                <h2>Construction Drawings</h2>
+                <p>The scheme becomes a set a builder can price and follow without guessing. Plans, sections, elevations, and the details that decide whether a house is built well or merely built.</p>
+                <ul>
+                    <li>Dimensioned plans &amp; sections</li>
+                    <li>Construction details</li>
+                    <li>Door, window &amp; finish schedules</li>
+                    <li>Coordination with structural</li>
+                </ul>
+            </div>
+        </div>
+
+        {# Row 3 — art left / text right #}
+        <div class="srow">
+            <span class="shape shape--tri" aria-hidden="true" style="top:-12%;right:4%;left:auto;bottom:auto;width:120px;"></span>
+            <div class="srow__art">
+                <svg viewBox="0 0 200 200" fill="none" stroke="#6E6F3B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <rect x="40" y="26" width="98" height="132" rx="3" fill="#6E6F3B" fill-opacity="0.05"/>
+                    <line x1="56" y1="50" x2="122" y2="50"/>
+                    <line x1="56" y1="66" x2="122" y2="66"/>
+                    <line x1="56" y1="82" x2="106" y2="82"/>
+                    <line x1="56" y1="98" x2="116" y2="98"/>
+                    <circle cx="134" cy="134" r="30" fill="#6E6F3B" fill-opacity="0.08"/>
+                    <circle cx="134" cy="134" r="22"/>
+                    <path d="M122 134 l 8 9 l 17 -19" stroke-opacity="0.9"/>
+                </svg>
+            </div>
+            <div class="srow__body">
+                <span class="eyebrow">Service 03</span>
+                <h2>Permit Documentation</h2>
+                <p>We prepare and organize the drawings and paperwork your plans need to clear the local permitting offices — so approval is a process, not a surprise. <!-- [verify exact permitting scope with client] --></p>
+                <ul>
+                    <li>Permit drawing sets</li>
+                    <li>Signed &amp; sealed documents</li>
+                    <li>Submission-ready packages</li>
+                    <li>Local office coordination</li>
+                </ul>
+            </div>
+        </div>
+
+        {# Row 4 — flipped: text left / art right #}
+        <div class="srow srow--flip">
+            <div class="srow__art">
+                <svg viewBox="0 0 200 200" fill="none" stroke="#6E6F3B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <path d="M48 132 a52 46 0 0 1 104 0" fill="#6E6F3B" fill-opacity="0.06"/>
+                    <line x1="30" y1="132" x2="170" y2="132"/>
+                    <rect x="88" y="74" width="24" height="22" rx="3"/>
+                    <line x1="72" y1="132" x2="72" y2="100"/>
+                    <line x1="128" y1="132" x2="128" y2="100"/>
+                    <line x1="40" y1="162" x2="160" y2="162" stroke-opacity="0.5" stroke-dasharray="7 8"/>
+                </svg>
+            </div>
+            <div class="srow__body">
+                <span class="eyebrow">Service 04</span>
+                <h2>Design Supervision</h2>
+                <p>Drawings only matter if they get built right. We stay involved through construction, checking that what’s rising on site matches what was designed — and solving the things a drawing can’t predict.</p>
+                <ul>
+                    <li>Site visits &amp; checks</li>
+                    <li>Builder coordination</li>
+                    <li>Design clarifications</li>
+                    <li>Quality at the details</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{# ===================== NUMBERED PROCESS STRIP ===================== #}
+<section class="section band-cream">
+    <div class="wrap">
+        <span class="eyebrow">How it runs · 01 → 04</span>
+        <h2 style="margin-bottom:2.5rem;">A clear path from first call to a built house.</h2>
+        <div class="process">
+            <div class="process__step">
+                <span class="process__num">01 →</span>
+                <h3>Consultation</h3>
+                <p>We meet, walk the brief, and look at your site and budget honestly.</p>
+            </div>
+            <div class="process__step">
+                <span class="process__num">02 →</span>
+                <h3>Schematic</h3>
+                <p>A first scheme to react to — plans, massing, and the big decisions.</p>
+            </div>
+            <div class="process__step">
+                <span class="process__num">03 →</span>
+                <h3>Documentation</h3>
+                <p>Construction and permit drawings, ready for pricing and approval.</p>
+            </div>
+            <div class="process__step">
+                <span class="process__num">04 ▪</span>
+                <h3>Build support</h3>
+                <p>Supervision through construction so the drawing becomes the building.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ===================== CTA BAND ===================== #}
+<section class="section--lg band-cta">
+    <span class="shape shape--disc" aria-hidden="true" style="top:auto;bottom:-30%;left:-4%;right:auto;background:var(--sienna);opacity:0.9;"></span>
+    <div class="wrap band-cta__inner">
+        <span class="eyebrow" style="color:var(--ochre);">Start here</span>
+        <h2>Not sure which stage you need?</h2>
+        <p>Tell us where your project is now. We’ll point you to the right starting point — even if that’s just a conversation.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--cream" href="/contact">Book a consultation</a></p>
+    </div>
+</section>
+
+{% endblock %}

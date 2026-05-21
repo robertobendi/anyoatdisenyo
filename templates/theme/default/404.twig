@@ -1,11 +1,16 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}Not found · {{ site.name }}{% endblock %}
+{% block title %}Not found · Anyo at Disenyo{% endblock %}
 
 {% block content %}
-<div class="wrap empty-state">
-    <h1>404</h1>
-    <p class="lede">That page doesn’t exist — or has been moved.</p>
-    <p><a href="/">Go home →</a></p>
-</div>
+<section class="section--lg">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap">
+        <span class="eyebrow">Error 404</span>
+        <h1 class="pagehead__title" style="margin-bottom:1rem;">This plan isn’t on file.</h1>
+        <p class="lede measure">The page you were looking for doesn’t exist — or has moved. Let’s get you back to solid ground.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--primary" href="/">Back home</a></p>
+    </div>
+</section>
 {% endblock %}

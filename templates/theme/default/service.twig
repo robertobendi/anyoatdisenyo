@@ -1,0 +1,33 @@
+{% extends '@theme/layout.twig' %}
+{% set meta_description = entry.field('blurb') %}
+
+{% block title %}{{ entry.field('name') }} · Services · Anyo at Disenyo{% endblock %}
+
+{% block content %}
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap">
+        <span class="eyebrow">Services</span>
+        <h1 class="pagehead__title">{{ entry.field('name') }}</h1>
+        {% if entry.field('blurb') %}<p class="pagehead__lead">{{ entry.field('blurb') }}</p>{% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap measure">
+        {{ entry.field('scope')|markdown }}
+        <p style="margin-top:2.5rem;"><a href="/services">← All services</a></p>
+    </div>
+</section>
+
+<section class="section--lg band-cta">
+    <span class="shape shape--disc" aria-hidden="true" style="top:auto;bottom:-30%;left:-4%;right:auto;background:var(--sienna);opacity:0.9;"></span>
+    <div class="wrap band-cta__inner">
+        <span class="eyebrow" style="color:var(--ochre);">Start here</span>
+        <h2>Ready to begin?</h2>
+        <p>Tell us where your project stands today.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--cream" href="/contact">Book a consultation</a></p>
+    </div>
+</section>
+{% endblock %}

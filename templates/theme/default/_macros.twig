@@ -1,0 +1,60 @@
+{# Reusable single-weight architectural line illustrations.
+   Cream (#ECE4D2) strokes on an olive (#6E6F3B) ground = the duotone
+   (#6E6F3B, #ECE4D2) palette in vector form. Used as portfolio covers and
+   section art until the firm supplies real photography (which renders with
+   the same olive duotone via the .duotone class). #}
+
+{% macro building(v) %}
+<svg viewBox="0 0 400 280" role="img" aria-label="Architectural line illustration" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#ECE4D2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+{% if v == 'a' %}
+    {# low pitched-roof house #}
+    <path d="M44 124 L200 52 L356 124"/>
+    <rect x="74" y="124" width="252" height="116"/>
+    <rect x="112" y="158" width="50" height="48" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="238" y="158" width="50" height="48" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="180" y="184" width="40" height="56" fill="#ECE4D2" fill-opacity="0.18"/>
+    <line x1="24" y1="240" x2="376" y2="240" stroke-opacity="0.55"/>
+{% elseif v == 'b' %}
+    {# two-storey flat-roof house #}
+    <line x1="78" y1="52" x2="322" y2="52"/>
+    <rect x="92" y="62" width="216" height="178"/>
+    <rect x="120" y="86" width="46" height="42" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="234" y="86" width="46" height="42" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="120" y="150" width="46" height="42" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="234" y="150" width="46" height="42" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="178" y="182" width="44" height="58" fill="#ECE4D2" fill-opacity="0.18"/>
+    <line x1="40" y1="240" x2="360" y2="240" stroke-opacity="0.55"/>
+{% else %}
+    {# small commercial box with signage band + glazing #}
+    <rect x="58" y="92" width="284" height="148"/>
+    <rect x="58" y="92" width="284" height="34" fill="#ECE4D2" fill-opacity="0.16"/>
+    <line x1="58" y1="170" x2="342" y2="170"/>
+    <rect x="86" y="182" width="62" height="58" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="168" y="182" width="62" height="58" fill="#ECE4D2" fill-opacity="0.12"/>
+    <rect x="250" y="182" width="62" height="58" fill="#ECE4D2" fill-opacity="0.12"/>
+    <line x1="34" y1="240" x2="366" y2="240" stroke-opacity="0.55"/>
+{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro desk() %}
+<svg viewBox="0 0 400 300" role="img" aria-label="An architect's drafting desk" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#ECE4D2" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    {# drafting board, tilted #}
+    <polygon points="96,150 286,118 300,176 110,208" fill="#ECE4D2" fill-opacity="0.10"/>
+    <line x1="150" y1="142" x2="262" y2="156"/>
+    <line x1="138" y1="160" x2="250" y2="174"/>
+    {# desk top + legs #}
+    <polygon points="70,196 330,196 360,224 100,224" fill="#ECE4D2" fill-opacity="0.06"/>
+    <line x1="118" y1="224" x2="118" y2="282"/>
+    <line x1="342" y1="224" x2="342" y2="282"/>
+    <line x1="100" y1="224" x2="100" y2="276"/>
+    <line x1="324" y1="224" x2="324" y2="276"/>
+    {# lamp #}
+    <line x1="318" y1="196" x2="318" y2="120"/>
+    <line x1="318" y1="120" x2="356" y2="100"/>
+    <path d="M356 100 l 18 8 l -12 16 Z" fill="#ECE4D2" fill-opacity="0.18"/>
+    {# triangle ruler on board #}
+    <path d="M150 196 L196 196 L196 162 Z" stroke-opacity="0.8"/>
+    <line x1="34" y1="282" x2="366" y2="282" stroke-opacity="0.5"/>
+</svg>
+{% endmacro %}

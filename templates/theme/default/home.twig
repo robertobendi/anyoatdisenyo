@@ -1,21 +1,208 @@
 {% extends '@theme/layout.twig' %}
 
-{% block content %}
-<div class="wrap">
-    <h1>{{ site.name }}</h1>
-    <p class="lede">Welcome. This is your new Pebblestack site. Edit this page in the admin to make it your own — or create a Page with the slug <code>home</code> to replace this entirely.</p>
+{% block title %}Anyo at Disenyo — Architectural Services, Batangas City{% endblock %}
+{% set meta_description = "Anyo at Disenyo is an owner-operated architectural studio in Batangas City. We draw houses and small commercial spaces around your site, your budget, and your family — from first sketch to permit-ready plans." %}
 
-    {% if recent_posts|length > 0 %}
-        <h2>Latest writing</h2>
-        {% for post in recent_posts %}
-            <a class="post-card" href="/blog/{{ post.slug }}">
-                <h2>{{ post.field('title', '(untitled)') }}</h2>
-                <div class="date">{{ (post.publishAt ?? post.createdAt)|date('F j, Y') }}</div>
-                {% if post.field('excerpt') %}
-                    <p>{{ post.field('excerpt') }}</p>
-                {% endif %}
-            </a>
-        {% endfor %}
-    {% endif %}
+{% block content %}
+{% import '@theme/_macros.twig' as art %}
+
+{# ===================== HERO — layout signature ===================== #}
+<section class="hero">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="hero__grid">
+        <div class="hero__col">
+            <span class="eyebrow">Architectural Services · Batangas City</span>
+            <h1 class="hero__title">
+                <span class="step">Form and</span>
+                <span class="step step--2">design, built</span>
+                <span class="step">for how <span class="accent">Batangas</span></span>
+                <span class="step step--2">lives.</span>
+            </h1>
+            <p class="hero__sub">A Batangas City architectural studio drawing houses and small commercial spaces around your site, your budget, and your family — from first sketch to permit-ready plans.</p>
+            <div class="hero__cta">
+                <a class="btn btn--primary" href="/contact">Book a consultation</a>
+                <a class="btn btn--ghost" href="/work">See selected work</a>
+            </div>
+        </div>
+        <div class="hero__art">
+            {# Axonometric single-weight olive house — the brand's line-illustration system, drawn from the same geometry as the monogram #}
+            <svg viewBox="0 0 640 470" role="img" aria-label="Axonometric line drawing of a low contemporary house on its lot" fill="none" stroke="#6E6F3B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                <!-- lot plane -->
+                <polygon points="103,340 306,457 524,331 322,214" stroke="#6E6F3B" stroke-opacity="0.45" stroke-width="2.2"/>
+                <!-- tree -->
+                <line x1="78" y1="305" x2="78" y2="258"/>
+                <circle cx="78" cy="238" r="24" stroke-opacity="0.85"/>
+                <!-- right wall -->
+                <polygon points="150,340 306,430 306,313 150,223" fill="#6E6F3B" fill-opacity="0.05"/>
+                <!-- left wall -->
+                <polygon points="150,340 322,241 322,124 150,223" fill="#6E6F3B" fill-opacity="0.10"/>
+                <!-- roof slab top -->
+                <polygon points="150,209 306,299 477,200 322,110" fill="#6E6F3B" fill-opacity="0.14"/>
+                <!-- roof slab front edges (thickness) -->
+                <polygon points="150,223 306,313 306,299 150,209"/>
+                <polygon points="150,223 322,124 322,110 150,209"/>
+                <!-- door (right wall) -->
+                <polygon points="228,385 272,410 272,319 228,294" fill="#6E6F3B" fill-opacity="0.16"/>
+                <!-- window (right wall) -->
+                <polygon points="175,301 216,325 216,292 175,268" fill="#6E6F3B" fill-opacity="0.08"/>
+                <!-- windows (left wall) -->
+                <polygon points="202,251 257,220 257,185 202,216" fill="#6E6F3B" fill-opacity="0.08"/>
+                <polygon points="268,212 305,189 305,156 268,179" fill="#6E6F3B" fill-opacity="0.08"/>
+                <!-- path from door to lot edge -->
+                <path d="M250 410 L300 440" stroke-opacity="0.5" stroke-dasharray="6 7"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+{# ===================== MONOGRAM RIBBON DIVIDER ===================== #}
+<div class="ribbon" aria-hidden="true">
+    <svg viewBox="0 0 200 70" fill="none" stroke="#6E6F3B" stroke-width="5" stroke-linecap="round">
+        <path d="M60,35 C60,12 100,12 100,35 C100,58 140,58 140,35 C140,12 100,12 100,35 C100,58 60,58 60,35 Z"/>
+    </svg>
 </div>
+
+{# ===================== POSITIONING STATEMENT ===================== #}
+<section class="section">
+    <span class="shape shape--arc" aria-hidden="true" style="top:-8%;right:6%;"></span>
+    <div class="wrap split">
+        <div class="split__head">
+            <span class="eyebrow">Form &amp; Design</span>
+            <h2>Drawn by hand before it’s built.</h2>
+        </div>
+        <div class="split__body measure">
+            <p class="dropcap"><em>Anyo at Disenyo</em> is Filipino for <em>form and design</em> — and that order is deliberate. A good house starts with how a family actually lives on a particular piece of Batangas ground: where the afternoon sun lands, where the rain runs, how the rooms should breathe.</p>
+            <p>We are a small, owner-operated studio. You work directly with the architect drawing your plans — not a sales desk and a queue. Every project begins as a considered sketch and ends as documentation a builder can quote, permit, and follow without guesswork.</p>
+        </div>
+    </div>
+</section>
+
+{# ===================== SERVICES TEASER ===================== #}
+<section class="section band-cream">
+    <div class="wrap">
+        <span class="eyebrow">What we do</span>
+        <h2 style="margin-bottom:2.5rem;">Three ways we take a project from idea to permit.</h2>
+        <div class="teaser-grid">
+            <div class="teaser">
+                <div class="teaser__icon">
+                    <svg viewBox="0 0 120 120" fill="none" stroke="#6E6F3B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                        <rect x="20" y="22" width="60" height="80" rx="2"/>
+                        <line x1="30" y1="40" x2="70" y2="40"/>
+                        <line x1="30" y1="52" x2="60" y2="52"/>
+                        <line x1="30" y1="64" x2="66" y2="64"/>
+                        <path d="M56 104 L100 104 L100 60 Z" fill="#6E6F3B" fill-opacity="0.08"/>
+                        <line x1="74" y1="104" x2="100" y2="78"/>
+                    </svg>
+                </div>
+                <span class="spec">01 — Schematic</span>
+                <h3>Schematic Design</h3>
+                <p>From your site, brief, and budget to a buildable first plan you can picture living in.</p>
+            </div>
+            <div class="teaser">
+                <div class="teaser__icon">
+                    <svg viewBox="0 0 120 120" fill="none" stroke="#6E6F3B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                        <polygon points="60,18 102,42 102,86 60,110 18,86 18,42" fill="#6E6F3B" fill-opacity="0.05"/>
+                        <line x1="60" y1="18" x2="60" y2="64"/>
+                        <line x1="60" y1="64" x2="102" y2="86"/>
+                        <line x1="60" y1="64" x2="18" y2="86"/>
+                        <path d="M18 42 L60 64 L102 42"/>
+                    </svg>
+                </div>
+                <span class="spec">02 — Drawings</span>
+                <h3>Construction Drawings</h3>
+                <p>Permit-ready documentation — plans, sections, and details a builder can price and follow.</p>
+            </div>
+            <div class="teaser">
+                <div class="teaser__icon">
+                    <svg viewBox="0 0 120 120" fill="none" stroke="#6E6F3B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M26 80 a34 30 0 0 1 68 0" fill="#6E6F3B" fill-opacity="0.06"/>
+                        <line x1="16" y1="80" x2="104" y2="80"/>
+                        <rect x="52" y="40" width="16" height="14" rx="2"/>
+                        <line x1="42" y1="80" x2="42" y2="58"/>
+                        <line x1="78" y1="80" x2="78" y2="58"/>
+                    </svg>
+                </div>
+                <span class="spec">03 — On site</span>
+                <h3>Design Supervision</h3>
+                <p>We stay on through construction so what was drawn is what actually gets built.</p>
+            </div>
+        </div>
+        <p style="margin-top:2.25rem;"><a href="/services">All services &amp; how the process runs →</a></p>
+    </div>
+</section>
+
+{# ===================== SELECTED WORK TEASER ===================== #}
+<section class="section">
+    <span class="shape shape--disc shape--disc-sm" aria-hidden="true" style="top:-4%;left:-3%;right:auto;background:var(--ochre);"></span>
+    <div class="wrap">
+        <span class="eyebrow">Selected work</span>
+        <h2 style="margin-bottom:2.5rem;">A practice judged by what gets built.</h2>
+        <!-- Placeholder portfolio entries until the firm supplies real project photography — [verify projects with client]. Replace cover images and copy via /admin → Projects. -->
+        <div class="card-grid">
+            <a class="card" href="/work">
+                <div class="card__media card__media--art">{{ art.building('a') }}</div>
+                <div class="card__body">
+                    <span class="card__spec spec">PROJ. 014 · 2024 · RESIDENTIAL</span>
+                    <h3 class="card__title">Hillside House</h3>
+                    <p class="card__loc">Batangas City, Batangas</p>
+                </div>
+            </a>
+            <a class="card" href="/work">
+                <div class="card__media card__media--art">{{ art.building('c') }}</div>
+                <div class="card__body">
+                    <span class="card__spec spec">PROJ. 011 · 2023 · COMMERCIAL</span>
+                    <h3 class="card__title">Calle Real Retail</h3>
+                    <p class="card__loc">Batangas City, Batangas</p>
+                </div>
+            </a>
+            <a class="card" href="/work">
+                <div class="card__media card__media--art">{{ art.building('b') }}</div>
+                <div class="card__body">
+                    <span class="card__spec spec">PROJ. 009 · 2023 · RENOVATION</span>
+                    <h3 class="card__title">Lipa Family Home</h3>
+                    <p class="card__loc">Lipa, Batangas</p>
+                </div>
+            </a>
+        </div>
+        <p style="margin-top:2.25rem;"><a href="/work">Browse the full portfolio →</a></p>
+    </div>
+</section>
+
+{# ===================== CREDIBILITY BAND ===================== #}
+<section class="section band-slate">
+    <div class="wrap">
+        <span class="eyebrow">Why owners choose us</span>
+        <h2 style="margin-bottom:2.5rem;max-width:20ch;">Owner-operated. Batangas-rooted. A real architect on your project.</h2>
+        <div class="cred">
+            <div class="cred__item">
+                <span class="cred__num">01</span>
+                <h3 style="color:var(--cream);">A licensed practice</h3>
+                <p>A working architect drawing your plans — not a draftsman moonlighting between jobs. <!-- [verify credentials / PRC license with client] --></p>
+            </div>
+            <div class="cred__item">
+                <span class="cred__num">02</span>
+                <h3 style="color:var(--cream);">You talk to the designer</h3>
+                <p>Small and owner-operated, so the person who hears your brief is the person who draws it.</p>
+            </div>
+            <div class="cred__item">
+                <span class="cred__num">03</span>
+                <h3 style="color:var(--cream);">Local to the region</h3>
+                <p>Rooted in Batangas — its climate, its lots, and the permitting offices your plans pass through.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ===================== CTA BAND ===================== #}
+<section class="section--lg band-cta">
+    <span class="shape shape--disc" aria-hidden="true" style="top:auto;bottom:-30%;left:-4%;right:auto;background:var(--sienna);opacity:0.9;"></span>
+    <div class="wrap band-cta__inner">
+        <span class="eyebrow" style="color:var(--ochre);">Start here</span>
+        <h2>Let’s draw your project.</h2>
+        <p>Tell us about your site and what you want to build. We’ll set up a consultation and talk through scope, budget, and the path to permit.</p>
+        <p style="margin-top:1.75rem;"><a class="btn btn--cream" href="/contact">Book a consultation</a></p>
+    </div>
+</section>
+
 {% endblock %}

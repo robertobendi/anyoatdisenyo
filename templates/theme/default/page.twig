@@ -1,13 +1,20 @@
 {% extends '@theme/layout.twig' %}
 {% set meta_description = entry.field('meta_description') %}
 
-{% block title %}{{ entry.field('title') }} · {{ site.name }}{% endblock %}
+{% block title %}{{ entry.field('title') }} · Anyo at Disenyo{% endblock %}
 
 {% block content %}
-<article class="wrap">
-    <h1>{{ entry.field('title') }}</h1>
-    <div class="article-body">
+<section class="pagehead">
+    <span class="shape shape--disc" aria-hidden="true"></span>
+    <span class="shape shape--tri" aria-hidden="true"></span>
+    <div class="wrap">
+        <span class="eyebrow">Anyo at Disenyo</span>
+        <h1 class="pagehead__title">{{ entry.field('title') }}</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap measure">
         {{ entry.field('body')|markdown }}
     </div>
-</article>
+</section>
 {% endblock %}
