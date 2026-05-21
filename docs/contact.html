@@ -312,6 +312,7 @@
         .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); padding-block: clamp(3rem, 6vw, 4.5rem); position: relative; z-index: 2; }
         .footer-brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
         .footer-brand svg { height: 40px; width: auto; }
+        .footer-brand__logo { width: 112px; height: auto; background: var(--cream); border: 1px solid var(--ochre); box-shadow: 4px 4px 0 rgba(0,0,0,0.18); padding: 6px; }
         .footer-brand__name { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--cream); }
         .footer-col h4 { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); margin: 0 0 0.9rem; }
         .footer-col p, .footer-col address { font-size: 0.95rem; line-height: 1.8; font-style: normal; color: var(--cream); }
@@ -472,13 +473,7 @@
         <div class="wrap footer-grid">
             <div class="footer-col">
                 <div class="footer-brand">
-                    <svg viewBox="0 0 200 116" role="img" aria-label="Anyo at Disenyo monogram">
-                        <g fill="none" stroke="#ECE4D2" stroke-width="22">
-                            <rect x="12" y="17" width="104" height="82" rx="41"/>
-                            <rect x="84" y="17" width="104" height="82" rx="41"/>
-                        </g>
-                    </svg>
-                    <span class="footer-brand__name">Anyo at Disenyo</span>
+                                        <img class="footer-brand__logo" src="/uploads/og-image.jpg" alt="Anyo at Disenyo — Architectural Services" width="200" height="200">
                 </div>
                 <p>Form and design for Batangas — houses and small commercial spaces, drawn by hand before they’re built.</p>
             </div>
